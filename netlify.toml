@@ -1,0 +1,21 @@
+# Netlify: connect this repository, or drag the dist/ folder onto https://app.netlify.com/drop
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # SITE_URL = "https://testbaan.detect.nl"
+
+# Allow the simulator to be shown inside the Detect website (iframe). Adjust to your own domains.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self' https://detect.nl https://*.detect.nl"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
